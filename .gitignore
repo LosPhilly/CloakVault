@@ -1,0 +1,11 @@
+build_stage/
+dist/
+__pycache__/
+*.pyc
+*.pyo
+*.spec
+*.db
+*.db-wal
+*.db-shm
+*.key
+.cloakvault/

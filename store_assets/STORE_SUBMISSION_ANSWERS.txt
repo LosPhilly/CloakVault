@@ -1,0 +1,70 @@
+===============================================================================
+CLOAKVAULT SAFE CHAT (v0.3.2) — COPY-PASTE BROWSER STORE SUBMISSION GUIDE
+===============================================================================
+
+FILE TO UPLOAD TO BOTH STORES:
+  CloakVault_Browser_Store_Upload_v0.3.2.zip
+  (manifest.json is already at the top root of this zip — do NOT re-zip it!)
+
+WHERE TO SUBMIT:
+  1. Microsoft Edge Add-ons ($0 free registration, usually approves in 1-3 days):
+     https://partner.microsoft.com/dashboard/microsoftedge/overview
+  2. Chrome Web Store ($5 one-time developer registration):
+     https://chrome.google.com/webstore/devconsole
+
+-------------------------------------------------------------------------------
+1. LISTING DETAILS (Copy & Paste)
+-------------------------------------------------------------------------------
+Name:
+  CloakVault Safe Chat
+
+Short Summary / Tagline (110 chars — fits strict 132-char limit):
+  Automatic on-device privacy shield for ChatGPT, Claude, and Gemini. Hides private details before you hit Send.
+
+Category:
+  Productivity (or Privacy & Security on Edge)
+
+Full Description:
+  Chat safely with ChatGPT, Claude, and Google Gemini without giving away your real personal, client, or business secrets.
+
+  CloakVault Safe Chat runs 100% locally inside your browser. The moment you paste or type sensitive details into an AI chat box, CloakVault swaps them in sub-millisecond time for realistic, format-preserving stand-ins (such as Person_Cloak_0001, 900-00-0001, or user_0001@cloak.local) before your message ever leaves your device.
+
+  When the AI replies, CloakVault automatically fills your real names, numbers, emails, and keys right back into the page on your screen—highlighted in soft emerald green so you always have visual proof of what stayed private.
+
+  WHAT CLOAKVAULT PROTECTS AUTOMATICALLY:
+  • Full names on labeled client, patient, customer, and account records (plus any custom names or words you pin in one click)
+  • Social Security numbers (SSNs) and Luhn-verified credit/debit card numbers
+  • Email addresses and US phone numbers
+  • Developer secrets: OpenAI, Anthropic, Stripe, GitHub, Slack, AWS keys, JWTs, and crypto wallet keys
+
+  100% LOCAL & ZERO CLOUD TRACKING:
+  • No account or sign-up required.
+  • Zero prompts, names, or secrets are ever transmitted to CloakVault servers.
+  • All token mappings remain stored locally on your own device.
+
+-------------------------------------------------------------------------------
+2. PRIVACY PRACTICES & PERMISSION JUSTIFICATIONS (Reviewer Tab)
+-------------------------------------------------------------------------------
+Single Purpose Description:
+  Protects user privacy on AI chat websites (ChatGPT, Claude, and Gemini) by replacing sensitive personal details and credentials locally with reversible placeholders prior to submission and restoring them locally in AI responses.
+
+"storage" Permission Justification:
+  Used strictly locally via chrome.storage.local to remember the user's Safe Mode ON/Paused toggle state, user-defined custom masked words, and local placeholder-to-original mappings across tabs on the user's own browser. No data leaves the device.
+
+"optional_host_permissions" (http://127.0.0.1:8787/*) Justification:
+  Optional local-only loopback connection used solely if the user installs the companion CloakVault Desktop app on their own PC to synchronize local placeholder tokens. Never enabled or contacted unless permitted by the user.
+
+Host Permission / Content Script Justification (chatgpt.com, claude.ai, gemini.google.com):
+  Required so the content script can intercept sensitive text pasted or submitted into the AI prompt input box on these three AI chat platforms and restore local placeholder tokens inside the rendered AI responses.
+
+Are you using remote code?
+  NO — All JavaScript executes locally from the packaged extension bundle.
+
+Data Usage Certification Checkboxes:
+  Check "No" / leave all data-collection categories unchecked (CloakVault collects, transmits, and sells ZERO user data).
+
+Privacy Policy URL (Required — free once you run 3_Push_And_Release_GitHub.bat!):
+  https://github.com/LosPhilly/CloakVault/blob/main/PRIVACY_POLICY.md
+
+Official Website / Support URL:
+  https://github.com/LosPhilly/CloakVault

@@ -1,0 +1,51 @@
+name: Build & Publish Windows EXE + Store ZIP Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run 7-Point Security & Encryption Self-Test
+        run: python cloakvault_core.py --self-test
+
+      - name: Compile Standalone CloakVault.exe (Zero-Python Customer Binary)
+        run: python exe_builder.py
+
+      - name: Package Store-Compliant Root-Level Browser ZIP
+        run: |
+          python -c "import pathlib, zipfile; ext = pathlib.Path('extension'); zf = zipfile.ZipFile('dist/CloakVault_Browser_Store_Upload_v0.3.2.zip', 'w', zipfile.ZIP_DEFLATED); [zf.write(p, str(p.relative_to(ext)).replace('\\', '/')) for p in sorted(ext.rglob('*')) if p.is_file()]; zf.close()"
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CloakVault-Windows-Release-Bundle
+          path: |
+            dist/CloakVault.exe
+            dist/CloakVault_Windows_Customer_*.zip
+            dist/CloakVault_Browser_Store_Upload_v0.3.2.zip
+
+      - name: Publish 1-Click GitHub Release Assets
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/CloakVault.exe
+            dist/CloakVault_Windows_Customer_*.zip
+            dist/CloakVault_Browser_Store_Upload_v0.3.2.zip
