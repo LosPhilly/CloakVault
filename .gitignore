@@ -1,0 +1,25 @@
+# Build & Packaging Outputs
+build_stage/
+dist/
+__pycache__/
+*.py[cod]
+*.spec
+
+# Local Encrypted Vault & Runtime State
+.cloakvault/
+*.db
+*.db-wal
+*.db-shm
+
+# Local Secrets, Keys & Archives
+*.key
+*.privkey
+*.pem
+.env
+*.env
+*.zip
+*.pdf
+
+# Local Web / Hosting Tooling
+.firebase/
+node_modules/
