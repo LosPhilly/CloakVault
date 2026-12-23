@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CloakVault Safe Chat</title>
+  <style>
+    body { width: 300px; margin: 0; padding: 16px; background: #ffffff; color: #0f172a; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; }
+    .hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .title { font-weight: 700; font-size: 15px; color: #0f172a; }
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #dcfce7; color: #15803d; cursor: pointer; border: 1px solid #bbf7d0; }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px; font-size: 12px; color: #475569; line-height: 1.45; margin-bottom: 10px; }
+    .stat { font-weight: 700; color: #0369a1; }
+    .row { display: flex; gap: 6px; margin-top: 8px; }
+    input { flex: 1; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; }
+    button.add { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    button.clr { width: 100%; background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; border-radius: 8px; padding: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+    .chip { background: #e0f2fe; color: #0369a1; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <span class="title">CloakVault v1.3.5</span>
+    <button id="toggle-btn" class="badge" type="button">Safe Mode: ON</button>
+  </div>
+  <div class="card">
+    <strong>Works automatically!</strong> Paste or type in ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, or Mistral—private info turns into safe stand-ins locally before sending.<br/><br/>
+    Hidden in this browser: <span id="vault-count" class="stat">0 items</span>
+  </div>
+  <div class="card">
+    <strong>Always hide a specific name or word:</strong>
+    <form id="custom-form" class="row">
+      <input id="custom-input" type="text" placeholder="e.g. Elena Morales" />
+      <button class="add" type="submit">Hide</button>
+    </form>
+    <div id="chip-list" class="chips"></div>
+  </div>
+  <button id="clear-btn" class="clr" type="button">Forget Saved Stand-Ins</button>
+  <script src="popup.js"></script>
+</body>
+</html>
